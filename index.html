@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espazioko geometria · Batxilergo 2</title>
+<meta name="description" content="Bektoreak, zuzenak eta planoak: irudiak, azalpenak eta ariketa interaktiboak euskaraz.">
+<style>
+:root{color-scheme:light;--ink:#172644;--muted:#4b5a72;--blue:#263bbe;--line:#dde4f0;--soft:#f4f6fd;--point:#214dc1;--vector:#ae2433;--second:#006b4f;--normal:#6333b0;--param:#944509;--dark:#102447}
+*{box-sizing:border-box}body{margin:0;background:#f8faff;color:var(--ink);font:1rem/1.58 system-ui,sans-serif}a{color:inherit}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #596de4;outline-offset:3px}button:disabled{cursor:default;opacity:.5}.wrap{max-width:1180px;margin:auto;padding:0 28px}.skip{position:absolute;left:1rem;top:-5rem;background:white;padding:.65rem;z-index:5}.skip:focus{top:1rem}
+.top{border-bottom:1px solid var(--line);background:#fff}.top .wrap,.foot .wrap{display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:62px}.brand{font-weight:850;letter-spacing:.06em;font-size:.92rem}.tag{font-size:.875rem;color:var(--muted);font-weight:650}.hero{padding:42px 0 30px;background:linear-gradient(115deg,#edf2ff,#f9faff 60%,#eff2ff)}.hero-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:40px;align-items:center}.kicker{color:var(--blue);font-weight:850;letter-spacing:.12em;text-transform:uppercase;font-size:.875rem;margin:0 0 .45rem}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.6rem,6.6vw,5.1rem);letter-spacing:-.07em;line-height:.96;margin-bottom:1rem}h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.13;letter-spacing:-.04em;margin-bottom:.6rem}h3{font-size:1.17rem;line-height:1.27;margin-bottom:.45rem}.intro{font-size:1.12rem;color:var(--muted);max-width:34ch;margin-bottom:1rem}.legend{display:flex;flex-wrap:wrap;gap:.5rem}.chip{padding:.17rem .62rem;border-radius:20px;background:#fff;border:1px solid currentColor;font-size:.875rem;font-weight:760}.pt{color:var(--point);font-weight:760}.vec{color:var(--vector);font-weight:760}.second{color:var(--second);font-weight:760}.param{color:var(--param);font-weight:760}.norm{color:var(--normal);font-weight:760}
+.fig{margin:0;background:var(--dark);color:white;overflow:hidden;border-radius:22px;box-shadow:0 16px 38px #12274d26}.fighead{display:flex;justify-content:space-between;align-items:center;padding:11px 17px 0;gap:.5rem;font-size:.875rem}.fighead span{color:#c2d0ee}.fig svg{width:100%;height:auto;max-height:250px;display:block;touch-action:pan-y}.fig figcaption{padding:0 17px 12px;color:#d2ddf6;font-size:.875rem}.fig input{accent-color:#98aaff;min-width:80px;width:42%;vertical-align:middle}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 28px}.tab{padding:.7rem .45rem;border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;font-weight:800}.tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:white}.tab small{font-size:.875rem;opacity:.78;margin-right:.35rem}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:25px;align-items:start;padding-bottom:38px}.lead{color:var(--muted);margin-bottom:1rem}.lesson{display:grid;gap:12px}.card,.practice{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px 19px}.card p:last-child,.card ol:last-child{margin-bottom:0}.card p{margin-bottom:.55rem}.math{display:block;background:var(--soft);border-radius:7px;padding:.45rem .65rem;margin:.5rem 0;font:1rem/1.55 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.practice{box-shadow:0 10px 24px #1726440b}.practice h2{font-size:1.65rem}.meta{display:flex;justify-content:space-between;gap:.6rem;color:var(--muted);font-size:.875rem;font-weight:730}.track{height:6px;border-radius:6px;background:#e6ebf7;margin:.4rem 0 1.1rem;overflow:hidden}.track span{display:block;height:100%;background:#286d59}.steps{display:flex;flex-wrap:wrap;gap:6px;margin:.45rem 0 1rem}.step{border:1px solid var(--line);min-width:38px;min-height:37px;border-radius:8px;background:#fff;color:var(--ink);font-weight:750}.step[aria-current="step"]{border:2px solid var(--blue);color:var(--blue)}.step.done{background:#e2f6ec;color:#08614d}.question{font-weight:650;margin-bottom:.65rem}.inputs{display:grid;gap:.62rem}.multi{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:.5rem}.inputs label span{display:block;font-weight:700;font-size:.875rem}.inputs input:not([type=radio]){width:100%;min-height:43px;border:1px solid #aeb9cd;border-radius:8px;padding:.4rem .55rem;color:var(--ink);background:#fff}.choice{display:flex;align-items:center;gap:.55rem;border:1px solid var(--line);border-radius:8px;padding:.55rem .65rem}.choice input{margin:0;accent-color:var(--blue);flex:none}.format{font-size:.875rem;color:var(--muted);margin:.45rem 0 .65rem}.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}.btn{border:1px solid #c9d3e6;border-radius:8px;padding:.5rem .68rem;background:#fff;color:var(--ink);font-weight:760}.primary{background:var(--blue);border-color:var(--blue);color:white}.msg:not(:empty),.hint:not([hidden]),.answer:not([hidden]){margin-top:.7rem;padding:.65rem .75rem;border-radius:8px;background:var(--soft)}.msg.good{color:#07513e;background:#e3f6eb}.msg.bad{color:#823400;background:#fff1e0}.practice details{margin-top:.8rem}.practice summary{cursor:pointer;font-weight:750;color:var(--blue)}.solution{margin-top:.5rem;background:var(--soft);padding:.55rem .75rem;border-radius:8px}.solution p:last-child{margin-bottom:.1rem}.foot{border-top:1px solid var(--line);color:var(--muted);font-size:.875rem;background:#fff}.fig svg text{font:700 14px system-ui,sans-serif}
+@media(max-width:800px){.hero-grid,.layout{grid-template-columns:1fr;gap:20px}.hero{padding-top:25px}.hero-grid{gap:20px}.intro{max-width:54ch}.fig svg{max-height:218px}.fig{max-width:620px}.tabs{margin-bottom:20px}}@media(max-width:460px){.wrap{padding:0 14px}.card,.practice{padding:14px}.tab small{display:none}.fighead{padding-left:12px;padding-right:12px}.top .wrap,.foot .wrap{gap:.4rem}}
+.slider-grid{display:flex;flex-wrap:wrap;gap:.1rem .7rem}.slider-grid label{white-space:nowrap;flex:1;min-width:125px}.slider-grid input{width:42%;min-width:50px}.coordinates{color:#fff;font-weight:650;margin-top:.25rem;min-height:1.35rem}</style></head>
+<body><a class="skip" href="#main">Edukira joan</a>
+<header class="top"><div class="wrap"><span class="brand">MATEMATIKA II</span><span class="tag">BATXILERGOKO 2. MAILA</span></div></header>
+<div class="hero"><div class="wrap hero-grid"><div><p class="kicker">Geometria analitikoa</p><h1>Espazioko<br>geometria</h1><p class="intro">Bektoreetatik zuzenetara eta planoetara. Ikusi irudian, irakurri adibidea eta egiaztatu ulertutakoa.</p><div class="legend" aria-label="Koloreen esanahia"><span class="chip pt">P · Puntua</span><span class="chip vec">u · 1. norabidea</span><span class="chip second">v · 2. norabidea</span><span class="chip param">λ, μ · Parametroak</span><span class="chip norm">n · Normala</span></div></div>
+<figure class="fig"><div class="fighead"><strong id="figure-title">Bektoreak espazioan</strong><span>3D ikuspegia</span></div><svg id="figure" viewBox="0 0 430 245" role="img"></svg><figcaption><label for="angle">Biratu irudia: </label><input id="angle" type="range" min="-180" max="180" value="28" aria-label="Irudiaren biraketa"><div id="sliders" class="slider-grid"></div><div id="coordinates" class="coordinates"></div></figcaption></figure></div></div>
+<main id="main" class="wrap"><nav class="tabs" role="tablist" aria-label="Geometriako atalak"><button class="tab" id="tab-0" role="tab" aria-selected="true" aria-controls="panel"><small>01</small>Bektoreak</button><button class="tab" id="tab-1" role="tab" aria-selected="false" aria-controls="panel" tabindex="-1"><small>02</small>Zuzenak</button><button class="tab" id="tab-2" role="tab" aria-selected="false" aria-controls="panel" tabindex="-1"><small>03</small>Planoak</button></nav>
+<div class="layout" id="panel" role="tabpanel" aria-labelledby="tab-0"><section id="theory" aria-label="Azalpenak"></section><section class="practice" aria-labelledby="exercise-heading"><p class="kicker">Zeure txanda</p><h2 id="exercise-heading">Ariketak</h2><div id="exercise"></div></section></div></main>
+<footer class="foot"><div class="wrap"><span>Espazioko geometria · Batxilergoa</span><span>Ibilbidea: bektoreak, zuzenak eta planoak</span></div></footer>
+<script>
+const data=[{"title":"Puntuak eta bektoreak","lead":"Puntuak kokapen bat adierazten du; bektoreak, berriz, desplazamendu bat. Koordenatu kopuru bera dute, baina ez dute gauza bera adierazten.","figure":"Bektoreak eta paralelogramoa","cards":[["Puntu batetik bestera","<span class='pt'>A=(1,2,3)</span> eta <span class='pt'>B=(3,3,2)</span> badira, kendu hasierako puntua amaierakoari.","<span class='vec'>AB⃗ = B−A = (2,1,−1)</span>","Bektorea paraleloan lekualdatzean, haren osagaiak ez dira aldatzen."],["Batuketa, kenketa eta modulua","Bektoreak osagaiz osagai batu edo kentzen dira. Eskalar batez biderkatzeko, osagai bakoitza biderkatu.","u+v=(u₁+v₁,u₂+v₂,u₃+v₃) · ‖u‖=√(u₁²+u₂²+u₃²)","u=(2,1,−1) eta v=(1,−1,2) badira, u+v=(3,0,1), u−v=(1,2,−3) eta ‖u‖=√6."],["Biderkadura eskalarra: angelua","Emaitza zenbaki bat da. Bi bektore ez-nuluren arteko angelua lortzeko:","u·v=u₁v₁+u₂v₂+u₃v₃ · cos θ=(u·v)/(‖u‖‖v‖)","Aurreko adibidean, u·v=2−1−2=−1 eta cos θ=−1/6. Bektore ez-nuluen biderkadura eskalarra 0 bada, elkartzutak dira."],["Biderkadura bektoriala: perpendikularra eta azalera","Emaitza bi bektoreekiko perpendikularra den bektore bat da. Ordena trukatzeak zeinua aldatzen du.","u×v=(u₂v₃−u₃v₂, u₃v₁−u₁v₃, u₁v₂−u₂v₁)","Adibidean, u×v=(1,−5,−3) da. Paralelogramoaren azalera ‖u×v‖=√35 da; triangeluarena, erdia. Biderkadura bektoriala nulua bada, ez dago bi norabide independenterekin osatutako paralelogramorik."]],"q":[["Desplazamendua","A=(1,2,3) eta B=(3,3,2) dira. Kalkulatu AB⃗.",["x","y","z"],[2,1,-1],"Amaierako puntutik kendu hasierakoa: B−A.","(3−1, 3−2, 2−3)=(2,1,−1). BA⃗ eskatuko balitz, kontrako bektorea litzateke."],["Batuketa","u=(2,1,−1) eta v=(1,−1,2) badira, kalkulatu u+v.",["x","y","z"],[3,0,1],"Batu posizio bereko osagaiak.","(2+1, 1−1, −1+2)=(3,0,1)."],["Modulua","Kalkulatu w=(2,−3,6) bektorearen modulua.",["‖w‖"],[7],"Berretu hiru osagaiak karratura; batu eta egin erro karratua.","‖w‖=√(4+9+36)=√49=7."],["Angelua","u=(1,1,0) eta v=(1,0,1) badira, kalkulatu angelua gradutan (°).",["Angelua (°)"],[60],"Lehenik kalkulatu u·v eta bi moduluak. Kalkulagailuan erabili graduak.","u·v=1, eta bi moduluak √2 dira. Cos θ=1/2; beraz, θ=60°."],["Bektore perpendikularra","Kalkulatu u×v, u=(2,1,−1) eta v=(1,−1,2) izanik. Errespetatu ordena.",["x","y","z"],[1,-5,-3],"Osagaiak ordena honetan: u₂v₃−u₃v₂, u₃v₁−u₁v₃, u₁v₂−u₂v₁.","u×v=(2−1, −1−4, −2−1)=(1,−5,−3). Bi bektoreekin biderkadura eskalarra 0 da."],["Paralelogramoaren azalera","Kalkulatu u=(3,0,0) eta v=(1,2,0) bektoreek osatutako paralelogramoaren azalera.",["Azalera"],[6],"Azalera ‖u×v‖ da; bi bektoreak xy planoan daude.","u×v=(0,0,6). Haren modulua 6 da. Triangelua izango balitz, azalera 3 litzateke."]]},{"title":"Zuzena: puntu bat eta norabide bat","lead":"Zuzen bat lerrokatutako puntu infinituren multzoa da. Dimentsio bat du: parametro bakar bat nahikoa da puntu batetik bestera mugitzeko.","figure":"Zuzen bateko puntuak","cards":[["Ekuazio bektoriala eta parametrikoak","Abiapuntua <span class='pt'>A=(1,2,3)</span> da; <span class='vec'>u=(2,1,−1)</span> norabide-bektorea, ez-nulua. λ edozein zenbaki erreal izan daiteke.","X = <span class='pt'>A</span> + <span class='param'>λ</span><span class='vec'>u</span><br>x=<span class='pt'>1</span>+<span class='vec'>2</span><span class='param'>λ</span> · y=<span class='pt'>2</span>+<span class='param'>λ</span> · z=<span class='pt'>3</span>−<span class='param'>λ</span>","λ=0 jarrita A lortzen da. λ-ren koefizienteak hartuta, u. Bi puntu desberdin ematen badizkizute, erabili u=B−A."],["Ekuazio jarraitua","Parametroa bakandu koordenatu bakoitzean, eta berdindu zatikiak.","(x−<span class='pt'>1</span>)/<span class='vec'>2</span> = (y−<span class='pt'>2</span>)/<span class='vec'>1</span> = (z−<span class='pt'>3</span>)/(<span class='vec'>−1</span>)","Zenbakitzaileek puntua ematen dute (kontuz zeinuarekin); izendatzaileek, norabidea. Osagairen bat 0 bada, ez zatitu: adibidez, uᵧ=0 bada, y=y₀ idatzi."],["Ekuazio inplizituak: ebatzi sistema","Espazioan zuzen bat elkarren paralelo ez diren bi planoren ebakidura da. Kendu parametroa bi erlazio independente lortzeko. Alderantziz, ebatzi sistema bateragarri indeterminatua.","{ x−2y+3=0 ; y+z−5=0 }","Aukeratu y=<span class='pt'>2</span>+<span class='param'>λ</span>. Lehen ekuaziotik x=1+2λ; bigarrenetik z=3−λ. Gai independenteek <span class='pt'>A=(1,2,3)</span> ematen dute, eta λ-ren koefizienteek <span class='vec'>u=(2,1,−1)</span>. Zuzena berbera da beste abiapuntu bat aukeratuz gero ere."]],"q":[["Irakurri parametrikoak","x=1+2λ, y=2+λ, z=3−λ. Zein da λ=0 denean lortzen den puntua?",["x","y","z"],[1,2,3],"Ordezkatu λ zeroz hiru ekuazioetan.","λ=0 denean X=(1,2,3) da."],["Identifikatu norabidea","x=1+2λ, y=2+λ, z=3−λ. Idatzi parametroaren koefizienteek ematen duten bektorea.",["x","y","z"],[2,1,-1],"y ekuazioan λ-ren koefizientea 1 da.","u=(2,1,−1). Hirugarren koefizientea negatiboa da."],["Ekuazio jarraitua","(x+2)/3=(y−1)/(−2) eta z=4. Zein da zatikiak 0 direnean lortzen den puntua?",["x","y","z"],[-2,1,4],"Zenbakitzaileak berdindu 0ra; z ekuazioan bertan dago emanda.","x+2=0 eta y−1=0. Hortaz, A=(−2,1,4). Norabidea (3,−2,0) da."],["Inplizitutik parametrikora","x−2y+3=0 eta y+z−5=0. Hartu y=t. Zein da t=0 denean lortzen den puntua?",["x","y","z"],[-3,0,5],"Bi ekuazioetan ordezkatu y zeroz.","y=t hartuz gero, x=−3+2t eta z=5−t. Beraz, t=0 denean A=(−3,0,5). Beste abiapuntu bat da, baina teoria ataleko zuzen berean dago."],["Puntua zuzenean?","x=1+2λ, y=2+λ, z=3−λ. A=(5,4,0) zuzenean al dago?",["Bai","Ez"],1,"Erabili x eta y λ ateratzeko. Gero egiaztatu z.","x=5 eta y=4 badira, λ=2. Baina z=3−2=1 litzateke, ez 0. Puntuak hiru ekuazioak bete behar ditu."],["Osagai nulua","Zein da A=(2,−1,4) eta u=(3,0,−2) dituen zuzenaren forma jarraitua?",["(x−2)/3 = (z−4)/(−2) eta y=−1","(x−2)/3 = (y+1)/0 = (z−4)/(−2)","(x+2)/3 = (z+4)/(−2) eta y=−1"],0,"y ez da aldatzen λ aldatzean. Ez zatitu zeroz.","x eta z erabiliz lortzen da λ. y beti −1 da."]]},{"title":"Planoa: puntu bat eta bi norabide","lead":"Planoak ere puntu infinitu ditu, baina bi dimentsio ditu: bi parametro independente behar dira haren barruan edozein puntutara iristeko.","figure":"Plano bateko norabideak eta normala","cards":[["Bektoriala eta parametrikoak","Hartu <span class='pt'>A=(1,2,3)</span>, <span class='vec'>u=(2,1,−1)</span> eta <span class='second'>v=(1,−1,2)</span>. u eta v linealki independenteak dira: ez dira proportzionalak.","X = <span class='pt'>A</span> + <span class='param'>λ</span><span class='vec'>u</span> + <span class='param'>μ</span><span class='second'>v</span><br>x=1+2λ+μ · y=2+λ−μ · z=3−λ+2μ","Hiru puntu ez-lerrokatu emanda, hartu A abiapuntutzat eta erabili AB⃗ eta AC⃗. Adibidean, B=(3,3,2) eta C=(2,1,5) hauta daitezke."],["Puntua eta bektore normala","<span class='norm'>n=u×v=(1,−5,−3)</span> bi norabideekiko perpendikularra da. X planoan badago, AX⃗ ere n-rekiko perpendikularra da.","<span class='norm'>n</span> · (X−<span class='pt'>A</span>)=0<br>(x−1)−5(y−2)−3(z−3)=0<br>x−5y−3z+18=0","Forma inplizituan, ax+by+cz+d=0 bada, n=(a,b,c). d ez da n-ren osagaia. n ez da planoaren norabide-bektorea."],["Parametrikoetatik inplizitura: parametroak ezabatuz","Lehen bi ekuazioak ebatzi λ eta μ-ren arabera, eta lortutakoa ordezkatu hirugarrenean.","λ=(x+y−3)/3 · μ=(x−2y+3)/3<br>z−3=−(x+y−3)/3+2(x−2y+3)/3","Sinplifikatuta, x−5y−3z+18=0. Beste adibide batean, aukeratu λ eta μ askatzeko aukera ematen duten bi ekuazio independente."],["Inplizitutik parametrikoetara: bi aldagai aske","x−5y−3z+18=0 ekuazioan hartu y=2+λ eta z=3+μ. Orduan x=1+5λ+3μ.","X=(1,2,3)+λ(5,1,0)+μ(3,0,1)","Lehen adibideko plano bera da; haren norabide-bektoreen beste bikote bat erabili dugu."],["Zuzena eta planoa alderatuta","Zuzenak <strong>norabide bat</strong>, <strong>parametro bat</strong> eta <strong>bi ekuazio inplizitu independente</strong> ditu. Planoak <strong>bi norabide independente</strong>, <strong>bi parametro</strong> eta <strong>ekuazio inplizitu bat</strong> ditu.","Zuzena: 3−2=1 askatasun-gradu · Planoa: 3−1=2","Ohiko formetan, ekuazio jarraitua zuzenarekin erabiltzen dugu, ez planoarekin."]],"q":[["Bi norabide independente","Zein bikotek defini dezake plano bat A puntuarekin batera?",["(1,2,3) eta (2,4,6)","(2,1,−1) eta (1,−1,2)","(0,0,0) eta (1,1,1)"],1,"Baztertu bektore nulua eta bikote proportzionalak.","Lehenengo bikotean bigarrena lehenengoaren bikoitza da. Hirugarrenean bektore nulua dago. Bigarren bikotea linealki independentea da."],["Irakurri plano parametrikoa","x=1+2λ+μ, y=2+λ−μ, z=3−λ+2μ. Idatzi μ-ren koefizienteek ematen duten bektorea.",["x","y","z"],[1,-1,2],"Hartu μ-rekin biderkatutako zenbakia koordenatu bakoitzean.","v=(1,−1,2). Era berean, λ-ren koefizienteek u=(2,1,−1) ematen dute."],["Irakurri normala","x−5y−3z+18=0. Idatzi x, y eta z-ren koefizienteek ematen duten bektore normala.",["x","y","z"],[1,-5,-3],"18 gai independentea da, eta ez da bektorearen osagaia.","n=(1,−5,−3). Bektore horren multiplo ez-nuluak ere normalak dira, baina hemen koefizienteak zuzenean eskatzen dira."],["Puntu-normal formarekin","Planoa A=(1,2,3) puntutik igarotzen da eta n=(1,−5,−3) normala du. Zein da d x−5y−3z+d=0 ekuazioan?",["d"],[18],"A puntuak ekuazioa bete behar du. Ordezkatu x, y eta z haren koordenatuekin.","1−5·2−3·3+d=0. Beraz, −18+d=0 eta d=18."],["Planoa hiru puntutatik","A=(1,2,3), B=(3,3,2), C=(2,1,5). Idatzi AB⃗ eta AC⃗, ordena horretan.",["ABₓ","ABᵧ","AB𝓏","ACₓ","ACᵧ","AC𝓏"],[2,1,-1,1,-1,2],"Kendu A beste bi puntuei.","B−A=(2,1,−1) eta C−A=(1,−1,2). Ez dira proportzionalak; beraz, planoa definitzen dute."],["Bi parametro aske","x−5y−3z+18=0 planoan, hartu y=2+λ eta z=3+μ. Idatzi μ-ren koefizienteek ematen duten norabide-bektorea.",["x","y","z"],[3,0,1],"Bakandu x: x=5y+3z−18. Ondoren ordezkatu y eta z.","x=1+5λ+3μ. μ-ren koefizienteak (3,0,1) dira; y ez da μ-rekin aldatzen."]]}];
+
+const $=id=>document.getElementById(id);
+const tabs=[...document.querySelectorAll('.tab')];
+let topic=0, selected=[0,0,0], done=data.map(()=>new Set()), entries={}, turn=28, l=1, m=1, shift=0;
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+const key=()=>topic+':'+selected[topic];
+function activate(i,focus=false){
+  topic=i;
+  tabs.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;});
+  $('panel').setAttribute('aria-labelledby','tab-'+i);
+  if(focus)tabs[i].focus();
+  const t=data[i];
+  $('figure-title').textContent=t.figure;
+  $('theory').innerHTML='<p class="kicker">Oinarriak</p><h2>'+esc(t.title)+'</h2><p class="lead">'+esc(t.lead)+'</p><div class="lesson">'+t.cards.map(c=>'<article class="card"><h3>'+esc(c[0])+'</h3><p>'+c[1]+'</p><div class="math">'+c[2]+'</div><p>'+c[3]+'</p></article>').join('')+'</div>';
+  $('sliders').innerHTML=i===0?slider('shift','Lekualdatu u',shift,-1,1):slider('lambda','λ',l,-1.5,1.5)+(i===2?slider('mu','μ',m,-1.5,1.5):'');
+  $('sliders').querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>{if(el.id==='lambda')l=+el.value;else if(el.id==='mu')m=+el.value;else shift=+el.value;draw();}));
+  draw();renderExercise();
+}
+function slider(id,label,value,min,max){return '<label for="'+id+'">'+label+' <input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step=".25" value="'+value+'"> <output id="'+id+'-val" for="'+id+'">'+fmt(value)+'</output></label>';}
+function fmt(x){return String(Math.round(x*100)/100).replace('.',',').replace('-','−');}
+const triple=a=>'('+a.map(fmt).join('; ')+')';
+function renderExercise(focus=false){
+  const n=selected[topic], rows=data[topic].q, q=rows[n], [title,question,labels,expected,hint,answer]=q;
+  const isChoice=typeof expected==='number', e=entries[key()]||[];
+  $('exercise').innerHTML='<div class="meta"><span>'+ (n+1)+' / '+rows.length+' ariketa</span><span id="score">'+done[topic].size+' zuzen</span></div><div class="track" aria-hidden="true"><span id="progress" style="width:'+100*done[topic].size/rows.length+'%"></span></div><div class="steps" aria-label="Ariketa aukeratu">'+rows.map((r,j)=>'<button type="button" class="step'+(done[topic].has(j)?' done':'')+'" data-index="'+j+'" aria-label="'+esc((j+1)+'. ariketa: '+r[0]+(done[topic].has(j)?', zuzen eginda':''))+'" '+(n===j?'aria-current="step"':'')+'>'+(j+1)+'</button>').join('')+'</div>'+
+    '<h3 id="question-title" tabindex="-1">'+esc(title)+'</h3><p class="question" id="question">'+esc(question)+'</p><form id="form" aria-labelledby="question-title" aria-describedby="question" autocomplete="off"><div class="inputs '+(isChoice?'':'multi')+'">'+labels.map((v,j)=>isChoice?'<label class="choice"><input type="radio" name="choice" value="'+j+'" '+(e[0]===String(j)?'checked':'')+'><span>'+esc(v)+'</span></label>':'<label><span>'+esc(v)+'</span><input type="text" name="value" aria-describedby="format" value="'+esc(e[j]||'')+'"></label>').join('')+'</div>'+
+    (isChoice?'':'<p class="format" id="format">Zenbakiak idatzi. Dezimaletarako koma edo puntua erabil daiteke.</p>')+
+    '<div class="actions"><button type="submit" class="btn primary">Egiaztatu</button><button type="button" id="hint-button" class="btn" aria-expanded="false" aria-controls="hint">Pista</button><button type="button" id="next" class="btn">Hurrengoa</button></div></form><div id="result" class="msg" role="status"></div><div id="hint" class="hint" hidden>'+esc(hint)+'</div><details><summary>Ikusi ebazpena</summary><div class="solution">'+esc(answer)+'</div></details>';
+  $('exercise').querySelectorAll('.step').forEach(b=>b.onclick=()=>{selected[topic]=+b.dataset.index;renderExercise(true);});
+  function read(){return isChoice ? [$('form').querySelector(':checked')?.value??''] : [...$('form').querySelectorAll('[name=value]')].map(el=>el.value);}
+  $('form').addEventListener('input',()=>{entries[key()]=read();$('result').textContent='';});
+  $('form').addEventListener('submit',event=>{
+    event.preventDefault();
+    let got=read();entries[key()]=got;
+    const outcome=grade(got,expected);
+    const result=$('result');
+    result.className='msg '+(outcome==='good'?'good':'bad');
+    if(outcome==='empty')result.textContent=isChoice?'Aukeratu erantzun bat.':'Bete lauki guztiak baliozko zenbakiekin.';
+    else if(outcome==='good'){
+      result.textContent='Zuzen! '+answer;
+      done[topic].add(n);$('score').textContent=done[topic].size+' zuzen';
+      $('progress').style.width=100*done[topic].size/rows.length+'%';
+      const current=$('exercise').querySelector('[aria-current=step]');
+      current.classList.add('done');current.setAttribute('aria-label',(n+1)+'. ariketa: '+title+', zuzen eginda');
+    }else{
+      const misses=isChoice?[]:badFields(got,expected).map(j=>labels[j]);
+      result.textContent='Saiatu berriro. '+(misses.length&&misses.length<labels.length?'Berrikusi: '+misses.join(', ')+'. ':'')+hint;
+    }
+  });
+  $('hint-button').onclick=()=>{const el=$('hint');el.hidden=!el.hidden;$('hint-button').setAttribute('aria-expanded',!el.hidden);};
+  $('next').disabled=n===rows.length-1 && topic===data.length-1;
+  $('next').onclick=()=>{if(n<rows.length-1){selected[topic]=n+1;renderExercise(true);}else if(topic<data.length-1){selected[topic+1]=0;activate(topic+1);$('question-title').focus();}};
+  if(focus)$('question-title').focus();
+}
+function parseNum(s){
+  const norm=s.trim().replace(/−/g,'-').replace(/,/g,'.');
+  return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(norm)?Number(norm):NaN;
+}
+function badFields(got,expected){return expected.map((v,j)=>Math.abs(parseNum(got[j]||'')-v)<1e-8?-1:j).filter(j=>j>=0);}
+function grade(got,expected){
+  if(typeof expected==='number')return got[0]===''?'empty':+got[0]===expected?'good':'bad';
+  if(got.length!==expected.length||got.some(s=>!Number.isFinite(parseNum(s))))return 'empty';
+  return badFields(got,expected).length?'bad':'good';
+}
+const A=[1,2,3], U=[2,1,-1], V=[1,-1,2], N=[1,-5,-3], O=[0,0,0];
+const add=(a,b)=>a.map((v,j)=>v+b[j]), mul=(k,v)=>v.map(x=>k*x), uv=(s,t)=>add(mul(s,U),mul(t,V));
+function scenePoint(t,s,r){return add(A,uv(s,t===2?r:0));}
+function draw(){
+  const phi=turn*Math.PI/180, c=Math.cos(phi),s=Math.sin(phi), scale=topic===0?37:30, tilt=.50;
+  function xy([x,y,z]){return [215+scale*(c*x-s*y),125-scale*(tilt*(s*x+c*y)+.866*z)];}
+  const colors={grid:'#33496d',axis:'#91a3c6',line:'#d3e1ff',point:'#86b3ff',u:'#ff8894',v:'#7ce7ba',n:'#c8abff',moving:'#ffd077'};
+  let svg='<title>'+esc(data[topic].figure)+'</title>';
+  function line(a,b,color,width,dash=''){
+    const [x,y]=xy(a),[X,Y]=xy(b);
+    svg+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+  }
+  function poly(points){
+    svg+='<polygon points="'+points.map(x=>xy(x).join(',')).join(' ')+'" fill="#6484ed" fill-opacity=".29" stroke="#90a5ef" stroke-opacity=".86" stroke-width="1.5"/>';
+  }
+  function label(p,name,color,dx=7,dy=-6){
+    const [x,y]=xy(p); const X=Math.max(9,Math.min(409,x+dx)),Y=Math.max(16,Math.min(232,y+dy));
+    svg+='<text x="'+X+'" y="'+Y+'" fill="'+color+'" stroke="#102447" stroke-width="3" paint-order="stroke">'+name+'</text>';
+  }
+  function dot(p,name,color,dx,dy){const [x,y]=xy(p);svg+='<circle cx="'+x+'" cy="'+y+'" r="5.8" fill="'+color+'" stroke="#102447" stroke-width="2"/>';label(p,name,color,dx,dy);}
+  function arrow(a,b,color,name,dx,dy){
+    line(a,b,color,2.7);const [x,y]=xy(a),[X,Y]=xy(b),ang=Math.atan2(Y-y,X-x);
+    const pts=[[X,Y],[X-10*Math.cos(ang-.46),Y-10*Math.sin(ang-.46)],[X-10*Math.cos(ang+.46),Y-10*Math.sin(ang+.46)]];
+    svg+='<polygon fill="'+color+'" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>';label(b,name,color,dx,dy);
+  }
+  for(let i=-3;i<=3;i++){line([i,-3,-1.45],[i,3,-1.45],colors.grid,1);line([-3,i,-1.45],[3,i,-1.45],colors.grid,1);}
+  if(topic===0){
+    poly([O,U,add(U,V),V]);arrow(O,V,colors.v,'v');
+    const p=mul(shift,[0,1.2,.7]);
+    if(shift!==0)line(O,U,colors.u,1.3,'4 4');
+    arrow(p,add(p,U),colors.u,'u',9,11);arrow(O,mul(.43,N),colors.n,'u×v',0,17);
+    dot(O,'A',colors.point,-17,16);if(shift!==0)dot(p,'A′',colors.moving,8,17);
+    $('shift-val').textContent=fmt(shift);$('coordinates').textContent='u = '+triple(U)+' · v = '+triple(V)+' · Lekualdatuta ere, u-ren osagaiak berdinak dira.';
+  }else if(topic===1){
+    line(mul(-2.2,U),mul(2.2,U),colors.line,1.4);
+    arrow(O,mul(.74,U),colors.u,'u',2,-12);dot(O,'A',colors.point,-16,16);
+    const X=mul(l,U);
+    dot(X,l===0?'X=A':'X',colors.moving,l===0?8:9,l===0?-10:14);
+    $('lambda-val').textContent=fmt(l);$('coordinates').textContent='X = A + λu = '+triple(scenePoint(1,l,0));
+  }else{
+    poly([uv(-1.6,-1.6),uv(1.6,-1.6),uv(1.6,1.6),uv(-1.6,1.6)]);
+    for(let i=-1;i<=1;i++){line(uv(i,-1.6),uv(i,1.6),'#8599cd',1,'3 4');line(uv(-1.6,i),uv(1.6,i),'#8599cd',1,'3 4');}
+    arrow(O,mul(.68,U),colors.u,'u',6,11);arrow(O,mul(.63,V),colors.v,'v');
+    arrow(O,mul(.45,N),colors.n,'n',0,16);
+    const X=uv(l,m);line(mul(l,U),X,colors.moving,1.4,'4 4');line(mul(m,V),X,colors.moving,1.4,'4 4');
+    dot(O,'A',colors.point,-16,16);dot(X,l===0&&m===0?'X=A':'X',colors.moving,8,-9);
+    $('lambda-val').textContent=fmt(l);$('mu-val').textContent=fmt(m);$('coordinates').textContent='X = A + λu + μv = '+triple(scenePoint(2,l,m));
+  }
+  $('figure').setAttribute('aria-label',data[topic].figure+'. '+$('coordinates').textContent);
+  $('figure').innerHTML=svg;
+}
+tabs.forEach((b,i)=>{
+  b.addEventListener('click',()=>activate(i));
+  b.addEventListener('keydown',e=>{
+    let next;
+    if(e.key==='ArrowRight')next=(i+1)%tabs.length;else if(e.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;
+    else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;
+    e.preventDefault();activate(next,true);
+  });
+});
+$('angle').addEventListener('input',e=>{turn=+e.target.value;draw();});
+activate(0);
+</script>
+</body></html>

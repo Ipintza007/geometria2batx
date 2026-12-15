@@ -20,7 +20,7 @@ main{padding-block:2rem 3rem}.section-head{display:flex;align-items:end;justify-
 h2{font-size:clamp(1.6rem,4vw,2.1rem);letter-spacing:-.035em;margin:0}.section-head p{margin:0;color:var(--muted)}
 .blocks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem}
 .block{grid-column:span 2;display:flex;flex-direction:column;position:relative;background:var(--paper);border:1px solid var(--border);border-top:4px solid var(--accent);border-radius:1rem;padding:1.2rem;box-shadow:0 5px 16px #132d500b;min-width:0}
-.block[data-pending]{grid-column:span 3;background:#f8fafc}
+.block[data-pending],.int{grid-column:span 3;background:#f8fafc}
 .top{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.9rem}
 .icon{display:grid;place-items:center;width:3rem;height:3rem;flex:none;color:var(--accent);border-radius:.7rem;background:var(--tint)}
 .icon svg{width:1.7rem;height:1.7rem;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
@@ -64,7 +64,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:.91rem;pa
 <li class="block alg">
 <div class="top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4H4v16h3m10-16h3v16h-3M9 8h1m4 0h1m-6 4h1m4 0h1m-6 4h1m4 0h1"/></svg></span><span class="status ready">Erabilgarri</span></div>
 <h3>Aljebra</h3><p>Matrizeak eta matrize-ekuazioak, determinanteak eta ekuazio-sistemak. Parametroen kasuak pausoz pauso.</p>
-<a class="open" href="aljebra.html" aria-label="Ireki Aljebra">Ireki blokea</a>
+<a class="open" href="algebra.html" aria-label="Ireki Aljebra">Ireki blokea</a>
 </li>
 <li class="block ana">
 <div class="top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3v17h17M6 17c5 0 5-6 8-7s4 .2 6-5M9 15l9-8"/></svg></span><span class="status ready">Erabilgarri</span></div>
@@ -72,7 +72,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:.91rem;pa
 <a class="open" href="analisis.html" aria-label="Ireki Analisia: deribatuak">Ireki blokea</a>
 </li>
 <!-- Blokea argitaratzean: kendu data-pending atributua dagokion li elementutik. -->
-<li class="block int" data-pending>
+<li class="block int">
 <div class="top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 4c0-2-4-2-4 .5L11 19c-.4 3-4 3-4 1M9 8h-2m10 8h-2"/></svg></span><span class="status pending">Prestatzeke</span><span class="status ready">Erabilgarri</span></div>
 <h3>Integralak</h3><p>Jatorrizko funtzioak, integral mugatuak eta azaleren kalkulua.</p>
 <a class="open" href="integrales.html" aria-label="Ireki Integralak">Ireki blokea</a>

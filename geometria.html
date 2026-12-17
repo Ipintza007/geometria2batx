@@ -728,188 +728,197 @@ if(/^#problem-\d+$/.test(initialHash)) requestAnimationFrame(()=>document.getEle
 </dialog>
 <dialog class="geo-play-window" id="geo-play-plane" aria-labelledby="geo-play-plane-title">
  <header class="geo-play-head">
-  <div><p>Planoak · Zabaldu eta jolastu</p><h2 id="geo-play-plane-title">Plano bera, ibilbide desberdinak</h2></div>
+  <div><p>Planoak · Zabaldu eta jolastu</p><h2 id="geo-play-plane-title">Bi bektore, plano bat</h2></div>
   <form method="dialog"><button type="submit" class="geo-play-close" autofocus>Itxi <span aria-hidden="true">×</span></button></form>
  </header>
- <div class="geo-play-body"><section class="gpb-lab" id="plano-ibilbideak" aria-labelledby="geo-play-plane-title">
-<style>
-#plano-ibilbideak{--gpb-ink:#183247;--gpb-blue:#174b87;--gpb-red:#a23240;--gpb-green:#14654d;--gpb-orange:#985000;background:#f8fbfd;border:1px solid #c9dbe8;border-radius:1rem;padding:clamp(.65rem,2.4vw,1.35rem);margin-block:1.1rem;color:var(--gpb-ink)}
-#plano-ibilbideak h3{margin:.22rem 0 .45rem;font-size:clamp(1.35rem,3vw,1.7rem);line-height:1.2}
-#plano-ibilbideak .gpb-top{margin:0 0 .75rem;max-width:70ch}
-#plano-ibilbideak .gpb-grid{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:.8rem;align-items:start}
-#plano-ibilbideak .gpb-card{min-width:0;background:#fff;border:1px solid #cedce7;border-radius:.65rem;padding:clamp(.55rem,1.4vw,.9rem)}
-#plano-ibilbideak figure{margin:0;min-width:0}
-#plano-ibilbideak svg{display:block;width:100%;height:auto;max-height:430px;background:#eff6fc;border:1px solid #cedce7;border-radius:.55rem}
-#plano-ibilbideak svg text{font:800 16px system-ui,sans-serif;paint-order:stroke;stroke:#f5fbff;stroke-width:4;stroke-linejoin:round}
-#plano-ibilbideak .gpb-caption{font-size:.92rem;margin:.5rem 0 0}
-#plano-ibilbideak fieldset{margin:.65rem 0;padding:.52rem;border:1px solid #cedce7;border-radius:.55rem;min-width:0}
-#plano-ibilbideak legend{padding:0 .2rem;font-weight:800}
-#plano-ibilbideak .gpb-u{color:var(--gpb-red)}
-#plano-ibilbideak .gpb-v{color:var(--gpb-green)}
-#plano-ibilbideak .gpb-target{color:var(--gpb-blue)}
-#plano-ibilbideak .gpb-params{color:var(--gpb-orange);font-weight:800}
-#plano-ibilbideak .gpb-actions,#plano-ibilbideak .gpb-coords{display:flex;flex-wrap:wrap;gap:.45rem;align-items:end}
-#plano-ibilbideak button,#plano-ibilbideak select,#plano-ibilbideak input[type=number]{font:inherit;border:1px solid #90a8bd;color:#183247;background:#fff;border-radius:.42rem;padding:.3rem .62rem;min-height:44px}
-#plano-ibilbideak button{font-weight:750;cursor:pointer}
-#plano-ibilbideak button:hover{background:#e8f2f8}
-#plano-ibilbideak button:disabled{opacity:.55;cursor:not-allowed}
-#plano-ibilbideak button:focus-visible,#plano-ibilbideak select:focus-visible,#plano-ibilbideak input:focus-visible{outline:2px solid #174b87;outline-offset:3px}
-#plano-ibilbideak .gpb-coords label{display:grid;gap:.15rem;flex:1 1 4.5rem;font-size:.92rem;font-weight:720}
-#plano-ibilbideak .gpb-coords input{min-width:0;width:100%}
-#plano-ibilbideak select{max-width:100%}
-#plano-ibilbideak .gpb-route-ui{margin-top:.65rem;display:grid;gap:.45rem}
-#plano-ibilbideak input[type=range]{width:100%;accent-color:#174b87}
-#plano-ibilbideak p.gpb-note{margin:.52rem 0 0;padding:.55rem;border-radius:.4rem;background:#edf5fa;font-size:.94rem}
-#plano-ibilbideak p.gpb-note[data-error=true]{background:#fff1e0;border-left:3px solid #985000}
-#plano-ibilbideak .gpb-results{margin:.55rem 0 0;display:grid;gap:.2rem;font-variant-numeric:tabular-nums}
-#plano-ibilbideak .gpb-results p{margin:0;overflow-wrap:anywhere}
-@media(max-width:50rem){#plano-ibilbideak .gpb-grid{grid-template-columns:minmax(0,1fr)}}
-</style>
-
-<p class="gpb-top"><strong>Utzi Q finko, aldatu bektore gidariak.</strong> Bi bektoreak plano berekoak eta independenteak badira, Q ez da mugitzen. Aldatzen direnak λ eta μ parametroak eta tarteko puntua dira.</p>
-<div class="gpb-grid">
-<div class="gpb-card">
-<figure>
-<svg viewBox="0 0 480 324" role="img" aria-labelledby="gpb-svg-title gpb-svg-desc">
-<title id="gpb-svg-title">Plano bereko bi ibilbide</title><desc id="gpb-svg-desc">P abiapuntua, Q helmuga eta bektore gidarien norabideko bi urratsak.</desc>
-<defs><marker id="gpb-ar-u" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#a23240"/></marker><marker id="gpb-ar-v" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#14654d"/></marker></defs>
-<g id="gpb-background"></g><g id="gpb-drawing"></g>
-</svg>
-<figcaption class="gpb-caption"><span class="gpb-u"><strong>u:</strong> gorria, lerro jarraitua</span> · <span class="gpb-v"><strong>v:</strong> berdea, lerro etena</span> · <span class="gpb-target"><strong>P eta Q:</strong> urdinak</span>. Hau planoaren ikuspegi eskematikoa da.</figcaption>
-</figure>
-<div class="gpb-route-ui">
-<label for="gpb-order">Ibilbide nagusiaren ordena</label>
-<select id="gpb-order"><option value="uv">Lehenik λu, gero μv</option><option value="vu">Lehenik μv, gero λu</option></select>
-<label><input id="gpb-compare" type="checkbox" checked> Erakutsi beste ordenako ibilbidea ere</label>
-<div class="gpb-actions"><button type="button" id="gpb-play">Ibilbidea animatu</button><button type="button" id="gpb-step">Hurrengo urratsa</button></div>
-<label for="gpb-progress">Ibilbidea eskuz: P → tarteko puntua → Q</label><input id="gpb-progress" type="range" min="0" max="200" value="200">
-<p id="gpb-state" class="gpb-note" aria-live="polite"></p>
-</div>
-</div>
-<div class="gpb-card">
-<label for="gpb-goal"><strong>Helmuga Q</strong></label>
-<select id="gpb-goal"><option value="1,1">Q = (4, 2, 4)</option><option value="2,1">Q = (6, 3, 3)</option><option value="-1,1">Q = (0, 0, 6)</option></select>
-<p class="gpb-note">P = (1, 2, 3). Planoan mugitzeko erreferentziak: a = (2, 1, −1) eta b = (1, −1, 2). Beheko bikote bakoitza a eta b bektoreen koefizienteak dira.</p>
-<div class="gpb-actions" style="margin-top:.55rem"><button type="button" id="gpb-base1">1. oinarria</button><button type="button" id="gpb-base2">2. oinarria</button></div>
-<fieldset><legend class="gpb-u">u bektorea</legend><div class="gpb-coords"><label>a-ren aurrean<input id="gpb-u1" type="number" step="1" min="-3" max="3" value="1" inputmode="numeric"></label><label>b-ren aurrean<input id="gpb-u2" type="number" step="1" min="-3" max="3" value="0" inputmode="numeric"></label></div></fieldset>
-<fieldset><legend class="gpb-v">v bektorea</legend><div class="gpb-coords"><label>a-ren aurrean<input id="gpb-v1" type="number" step="1" min="-3" max="3" value="0" inputmode="numeric"></label><label>b-ren aurrean<input id="gpb-v2" type="number" step="1" min="-3" max="3" value="1" inputmode="numeric"></label></div></fieldset>
-<div class="gpb-results">
-<p id="gpb-vectors"></p>
-<p id="gpb-values" class="gpb-params" aria-live="polite"></p>
-<p id="gpb-corner"></p>
-<p id="gpb-verdict" class="gpb-note" aria-live="polite"></p>
-</div>
-</div>
-</div>
-</section>
-<script>
-(()=>{'use strict';
-const box=document.getElementById('plano-ibilbideak'); if(!box)return;
-const get=id=>box.querySelector('#gpb-'+id);
-const a3=[2,1,-1],b3=[1,-1,2],P=[1,2,3],ids=['u1','u2','v1','v2'];
-const out=get('drawing'),back=get('background'),goal=get('goal'),order=get('order'),compare=get('compare'),bar=get('progress'),play=get('play'),step=get('step');
-let frame=0,model=null,lastStage=-1;
-const num=x=>String(Number((Math.abs(x)<.00001?0:x).toFixed(2))).replace('.' ,',').replace('-','−');
-const vector=([a,b])=>a3.map((x,i)=>a*x+b*b3[i]);
-const point=x=>vector(x).map((v,i)=>v+P[i]);
-const fmt=x=>'('+x.map(num).join('; ')+')';
-const add=(a,b)=>a.map((x,i)=>x+b[i]);
-const mul=(a,k)=>a.map(x=>x*k);
-const g=(a,b)=>b?g(b,a%b):a;
-const frac=(n,d)=>{if(!n)return '0'; const h=g(Math.abs(n),Math.abs(d));return num(n/d<0?-Math.abs(n)/h:Math.abs(n)/h)+(Math.abs(d)/h===1?'':'/'+Math.abs(d)/h);};
-const label=(s,[x,y],fill,dx=8,dy=-9,anchor='start')=>'<text x="'+(x+dx)+'" y="'+(y+dy)+'" text-anchor="'+anchor+'" fill="'+fill+'">'+s+'</text>';
-const dot=([x,y],r,fill,extra='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+extra+'/>';
-const line=([x1,y1],[x2,y2],stroke,w,attrs='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round" '+attrs+'/>';
-const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
-const X=[1,.27],Y=[-.5,.77];
-const raw=([a,b])=>[a*X[0]+b*Y[0],a*X[1]+b*Y[1]];
-const U='#a23240',V='#14654d',B='#174b87',OR='#985000';
-function stop(){if(frame){cancelAnimationFrame(frame);frame=0;}play.textContent='Ibilbidea animatu';}
-function build(){
- stop();lastStage=-1;
- const vals=ids.map(id=>get(id).value.trim()===''?NaN:Number(get(id).value));
- const q=goal.value.split(',').map(Number),A=[0,0],bad=vals.some(x=>!Number.isInteger(x)||Math.abs(x)>3);
- const [a,b,c,d]=bad?[0,0,0,0]:vals,u=[a,b],v=[c,d],D=a*d-b*c;
- get('vectors').textContent=bad?'u eta v: bete lau osagaiak.':'u = '+fmt(vector(u))+' · v = '+fmt(vector(v));
- if(bad||!D){
-  model={q,u,v,c1:A,c2:A,valid:false};get('values').textContent='λ eta μ: ez dago soluzio bakarra bermatuta.';
-  get('corner').textContent='';get('verdict').dataset.error='true';
-  get('verdict').textContent=bad?'Idatzi −3 eta 3 arteko osokoak.':'u eta v ez dira independenteak: paraleloak dira edo bietako bat zero da. Bi bektore horiek ez dute plano osoa sortzen.';
- }else{
-  const ln=q[0]*d-q[1]*c,mn=a*q[1]-b*q[0],l=ln/D,m=mn/D,c1=mul(u,l),c2=mul(v,m);
-  model={q,u,v,c1,c2,l,m,valid:true};
-  get('values').textContent='λ = '+frac(ln,D)+' · μ = '+frac(mn,D);
-  get('verdict').dataset.error='false';
-  get('verdict').textContent='Q = P + λu + μv = '+fmt(point(q))+'. Helmuga bera da.';
- }
- bar.value='200';draw();
-}
-function draw(){
- if(!model)return;
- const {q,u,v,c1,c2,valid}=model,A=[0,0],vu=order.value==='vu';
- const main=vu?c2:c1,alt=vu?c1:c2;
- const [qx,qy]=raw(q);
- const coords=[A,u,v,...(valid?[c1,c2]:[])].map(raw),xs=coords.map(p=>p[0]-qx),ys=coords.map(p=>p[1]-qy);
- const scale=Math.min(83,203/Math.max(1,...xs.map(Math.abs)),119/Math.max(1,...ys),154/Math.max(1,...ys.map(y=>-y)));
- const project=p=>{const [x,y]=raw(p);return [240+scale*(x-qx),143-scale*(y-qy)];};
- const k=Math.min(8,Math.ceil(Math.max(3, ...[u,v,q,...(valid?[c1,c2]:[])].flat().map(x=>Math.abs(x)))));
- let bg='';
- for(let i=-k;i<=k;i++){bg+=line(project([i,-k]),project([i,k]),'#d5e4ef',1);bg+=line(project([-k,i]),project([k,i]),'#d5e4ef',1);}
- back.innerHTML=bg;
- const p0=project(A),pq=project(q),pm=project(main),pa=project(alt),pu=project(u),pv=project(v);
- let html='';
- // Keep director arrows visible even when multiples are not drawn.
- if(u[0]||u[1]){html+=line(p0,pu,U,2.4,'opacity=".72" marker-end="url(#gpb-ar-u)"');html+=label('u',pu,U,pu[0]>=p0[0]?7:-10,-9,pu[0]>=p0[0]?'start':'end');}
- if(v[0]||v[1]){html+=line(p0,pv,V,2.4,'stroke-dasharray="6 4" opacity=".72" marker-end="url(#gpb-ar-v)"');html+=label('v',pv,V,pv[0]>=p0[0]?7:-10,18,pv[0]>=p0[0]?'start':'end');}
- if(valid){
-  const color1=vu?V:U,color2=vu?U:V, dash=k=>k===V?'stroke-dasharray="9 5"':'';
-  const t=Number(bar.value)/100, now=t<=1?mul(main,t):add(main,mul(alt,t-1));
-  if(compare.checked){
-   html+=line(p0,pa,color2,3,'opacity=".38" '+dash(color2));
-   html+=line(pa,pq,color1,3,'opacity=".38" '+dash(color1));
-   if(Math.hypot(pa[0]-p0[0],pa[1]-p0[1])>18&&Math.hypot(pa[0]-pq[0],pa[1]-pq[1])>18)html+=dot(pa,4,'#627b91','stroke="white" stroke-width="1"');
+ <div class="geo-play-body gpx">
+  <p class="gpx-intro">Idatzi bektore bakoitzaren <strong>hiru osagaiak: x, y eta z</strong>. Bi geziak <strong>P = (1; 2; 3)</strong> puntutik abiatzen dira. Aldatu bektore bat eta ikusi planoa berdin geratzen den edo biratzen den.</p>
+  <div class="gpx-layout">
+   <div>
+    <figure>
+     <svg id="gpx-svg" viewBox="0 0 540 380" role="img"></svg>
+     <figcaption><span class="gpx-red">u: gezia gorriz</span> · <span class="gpx-green">v: gezia berdez</span> · <strong>Marra etena:</strong> kontrako ordenako ibilbidea.</figcaption>
+    </figure>
+    <div class="gpx-view">
+     <label for="gpx-turn">Biratu ikuspegia <input id="gpx-turn" type="range" min="-180" max="180" value="32"></label>
+     <label for="gpx-tilt">Aldatu inklinazioa <input id="gpx-tilt" type="range" min="5" max="75" value="28"></label>
+    </div>
+   </div>
+   <div>
+    <div class="gpx-pair">
+     <fieldset class="gpx-red"><legend>u bektorea</legend>
+      <div class="gpx-xyz"><label for="gpx-u0">x<input id="gpx-u0" type="number" step="any" min="-8" max="8" value="2"></label><label for="gpx-u1">y<input id="gpx-u1" type="number" step="any" min="-8" max="8" value="1"></label><label for="gpx-u2">z<input id="gpx-u2" type="number" step="any" min="-8" max="8" value="-1"></label></div>
+     </fieldset>
+     <fieldset class="gpx-green"><legend>v bektorea</legend>
+      <div class="gpx-xyz"><label for="gpx-v0">x<input id="gpx-v0" type="number" step="any" min="-8" max="8" value="1"></label><label for="gpx-v1">y<input id="gpx-v1" type="number" step="any" min="-8" max="8" value="-1"></label><label for="gpx-v2">z<input id="gpx-v2" type="number" step="any" min="-8" max="8" value="2"></label></div>
+     </fieldset>
+    </div>
+    <div class="gpx-actions"><button type="button" id="gpx-base1">1. oinarria</button><button type="button" id="gpx-base2">2. oinarria (plano bera)</button><button type="button" id="gpx-base3">Beste plano bat</button></div>
+    <fieldset><legend>Ibilbidea</legend>
+     <div class="gpx-goal"><strong id="gpx-target"></strong><button type="button" id="gpx-newgoal">Ezarri Q = P + u + v</button><button type="button" id="gpx-resetgoal">Berrezarri hasierako Q</button></div>
+     <p id="gpx-status" role="status"></p>
+     <label for="gpx-order">Urratsen ordena<select id="gpx-order"><option value="uv">Lehenik λu, gero μv</option><option value="vu">Lehenik μv, gero λu</option></select></label>
+     <label class="gpx-check"><input id="gpx-compare" type="checkbox" checked> Erakutsi beste ordena ere</label>
+     <div class="gpx-actions"><button type="button" id="gpx-step">Urratsez urrats</button><button type="button" id="gpx-play">Animatu</button></div>
+    </fieldset>
+   </div>
+  </div>
+  <p class="gpx-tip"><strong>Probatu:</strong> txandakatu 1. eta 2. oinarriak. Helburua eta planoa ez dira aldatzen, baina parametroak eta tarteko puntua bai. «Beste plano bat» aukeratuz gero, hasierako Q planotik kanpo geratzen da.</p>
+ </div>
+ <style>
+ #geo-play-plane .gpx-intro{margin:0 0 .85rem}
+ #geo-play-plane .gpx-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1rem}
+ #geo-play-plane .gpx figure{margin:0}
+ #geo-play-plane svg{display:block;width:100%;height:auto;background:#f1f7ff;border:1px solid #cadcf2;border-radius:.75rem}
+ #geo-play-plane svg text{font:750 16px system-ui,sans-serif;paint-order:stroke;stroke:#f1f7ff;stroke-width:4;stroke-linejoin:round}
+ #geo-play-plane figcaption{font-size:.87rem;margin:.47rem 0;color:#435879}
+ #geo-play-plane .gpx-red{color:#ab2841}#geo-play-plane .gpx-green{color:#14674d}
+ #geo-play-plane .gpx-pair,#geo-play-plane .gpx-view{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+ #geo-play-plane .gpx fieldset{margin:0 0 .5rem;padding:.4rem .5rem .55rem;border:1px solid #cfdaeb;border-radius:.55rem;min-width:0}
+ #geo-play-plane .gpx legend,#geo-play-plane .gpx label{font-weight:730}
+ #geo-play-plane .gpx label{display:block;font-size:.88rem}
+ #geo-play-plane .gpx-xyz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem}
+ #geo-play-plane .gpx-xyz input{display:block;width:100%;min-width:0;padding:.28rem .3rem}
+ #geo-play-plane .gpx input[type=range]{display:block;width:100%;min-height:26px;margin:0;accent-color:#305993}
+ #geo-play-plane .gpx select{display:block;width:100%}
+ #geo-play-plane .gpx button,#geo-play-plane .gpx select,#geo-play-plane .gpx-xyz input{font:inherit;font-size:.9rem;color:inherit;background:#fff;border:1px solid #aebfd4;border-radius:.42rem;padding:.32rem .48rem;min-height:38px}
+ #geo-play-plane .gpx button{font-weight:680;cursor:pointer}
+ #geo-play-plane .gpx button:disabled{opacity:.52;cursor:default}
+ #geo-play-plane .gpx-actions,#geo-play-plane .gpx-goal{display:flex;flex-wrap:wrap;gap:.32rem;align-items:center;margin-bottom:.5rem}
+ #geo-play-plane .gpx-goal strong{color:#174c89;width:100%;font-variant-numeric:tabular-nums}
+ #geo-play-plane .gpx-check{margin:.5rem 0}
+ #geo-play-plane .gpx-tip,#geo-play-plane #gpx-status{background:#eaf3ff;border-radius:.45rem;padding:.55rem .65rem;margin:.45rem 0;color:#17416e;font-size:.91rem}
+ #geo-play-plane #gpx-status[data-kind="warning"]{background:#fff1df;color:#714000}
+ @media(max-width:740px){#geo-play-plane .gpx-layout{grid-template-columns:1fr}}
+ </style>
+ <script>
+ (()=>{
+  const dialog=document.getElementById('geo-play-plane');
+  const g=id=>dialog.querySelector('#gpx-'+id), svg=g('svg'), status=g('status');
+  const P=[1,2,3], O=[0,0,0], baseQ=[4,2,4], red='#ab2841', green='#14674d', blue='#1763aa', axis='#536a85';
+  const add=(a,b)=>a.map((x,i)=>x+b[i]), sub=(a,b)=>a.map((x,i)=>x-b[i]), mul=(k,v)=>v.map(x=>k*x), dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), norm=v=>Math.hypot(...v);
+  const cross=([x,y,z],[X,Y,Z])=>[y*Z-z*Y,z*X-x*Z,x*Y-y*X];
+  const vecs=['u','v'].map(k=>[0,1,2].map(n=>g(k+n)));
+  const num=x=>String(Number(x.toFixed(5))).replace('.' , ',').replace('-','−');
+  const tuple=a=>'('+a.map(num).join('; ')+')';
+  const readable=(name,val)=>name+(Math.abs(Number(val.toFixed(5))-val)<1e-10?' = ':' ≈ ')+num(val);
+  let Q=baseQ.slice(), routeProgress=2, frame=0, previous='';
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function read(){
+   const value=f=>f.value!==''&&Number.isFinite(+f.value)&&Math.abs(+f.value)<=8?+f.value:null;
+   const vectors=vecs.map(v=>v.map(value));
+   return vectors.map(v=>v.includes(null)?null:v);
   }
-  html+=line(p0,pm,color1,3,'opacity=".23" '+dash(color1))+line(pm,pq,color2,3,'opacity=".23" '+dash(color2));
-  if(t>0&&t<1)html+=line(p0,project(now),color1,5,dash(color1));
-  if(t>=1)html+=line(p0,pm,color1,5,dash(color1));
-  if(t>1)html+=line(pm,project(now),color2,5,dash(color2));
-  if(Math.hypot(pm[0]-p0[0],pm[1]-p0[1])>18&&Math.hypot(pm[0]-pq[0],pm[1]-pq[1])>18){
-   html+=dot(pm,5.5,OR,'stroke="white" stroke-width="1.5"');html+=label('T',pm,OR,-9,-9,'end');
+  function calculate(){
+   const [u,v]=read();
+   if(!u||!v)return {u,v,kind:'input'};
+   const nu=norm(u), nv=norm(v), n=cross(u,v), nn=norm(n);
+   if(nu<1e-10||nv<1e-10)return {u,v,kind:'zero'};
+   if(nn/(nu*nv)<1e-8)return {u,v,kind:'parallel'};
+   const d=sub(Q,P), out=Math.abs(dot(d,n)/nn);
+   const basic={u,v,n,m:nn,kind:'outside'};
+   if(out>1e-7*Math.max(1,norm(d)))return basic;
+   const a=dot(cross(d,v),n)/(nn*nn), b=dot(cross(u,d),n)/(nn*nn);
+   return {...basic,kind:'ok',a,b,A:add(P,mul(a,u)),B:add(P,mul(b,v))};
   }
-  if(t>0&&t<2)html+=dot(project(now),7,OR,'stroke="white" stroke-width="2"');
-  const st=t===0?0:t<1?1:t===1?2:t<2?3:4;
-  if(st!==lastStage){lastStage=st;get('state').textContent=[
-   'Abiapuntua: P.','Lehen desplazamendua: '+(vu?'μv.':'λu.'),'Tarteko puntua: T = '+fmt(point(main))+'.',
-   'Bigarren desplazamendua: '+(vu?'λu.':'μv.'),'Helmuga: Q = '+fmt(point(q))+'.'
-  ][st];}
-  get('corner').textContent='T = '+fmt(point(main))+(compare.checked?' · Beste ordenako T = '+fmt(point(alt)):'');
- }else{
-  get('state').textContent='Ez da ibilbiderik marrazten. Aldatu bektoreak edo hautatu 1. edo 2. oinarria.';
- }
- html+=dot(p0,7,B,'stroke="white" stroke-width="2"')+label('P',p0,B,-8,18,'end')+dot(pq,8,B,'stroke="white" stroke-width="2"')+label('Q',pq,B,10,19);
- out.innerHTML=html;play.disabled=bar.disabled=step.disabled=!valid;
-}
-function preset(vals){ids.forEach((id,i)=>get(id).value=vals[i]);build();}
-get('base1').addEventListener('click',()=>preset([1,0,0,1]));
-get('base2').addEventListener('click',()=>preset([1,2,1,0]));
-ids.forEach(id=>get(id).addEventListener('input',build));
-goal.addEventListener('change',build);order.addEventListener('change',()=>{stop();lastStage=-1;draw();});
-compare.addEventListener('change',draw);bar.addEventListener('input',()=>{stop();draw();});
-step.addEventListener('click',()=>{stop();const v=Number(bar.value);bar.value=String(v>=200?0:v<100?100:200);draw();});
-play.addEventListener('click',()=>{
- if(frame){stop();return;}
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){step.click();return;}
- bar.value='0';draw();play.textContent='Gelditu';
- const start=performance.now();const tick=now=>{bar.value=String(Math.round(clamp((now-start)/2700*200,0,200)));draw();if(Number(bar.value)<200)frame=requestAnimationFrame(tick);else stop();};
- frame=requestAnimationFrame(tick);
-});
-box.closest('dialog').addEventListener('close',stop);
-build();
-})();
-</script>
-
-</div>
+  function draw(){
+   const s=calculate(), {u,v}=s, inside=s.kind==='ok', planar=inside||s.kind==='outside', vu=g('order').value==='vu', compare=g('compare').checked;
+   g('target').textContent='Helburua: Q = '+tuple(Q);
+   g('newgoal').disabled=!planar;
+   g('order').disabled=g('compare').disabled=g('step').disabled=g('play').disabled=!inside;
+   const ve=u?add(P,u):null, we=v?add(P,v):null;
+   const el=+g('tilt').value*Math.PI/180, az=+g('turn').value*Math.PI/180;
+   const sa=Math.sin(az),ca=Math.cos(az),se=Math.sin(el),ce=Math.cos(el);
+   const mid=inside?(vu?s.B:s.A):null, other=inside?(vu?s.A:s.B):null;
+   const fit=[P,Q,ve,we,mid,compare?other:null].filter(Boolean);
+   let sheet=[], grid=[];
+   if(planar){
+    // Use a world-fixed frame whenever two bases span the same plane.
+    let nh=mul(1/s.m,s.n);
+    const largest=nh.reduce((i,x,j)=>Math.abs(x)>Math.abs(nh[i])+1e-10?j:i,0);
+    if(nh[largest]<0)nh=mul(-1,nh);
+    const helper=Math.abs(nh[2])<.9?[0,0,1]:[1,0,0];
+    const raw=cross(helper,nh), e=mul(1/norm(raw),raw), f=cross(nh,e);
+    const coords=fit.filter(p=>Math.abs(dot(sub(p,P),nh))<1e-6).map(p=>[dot(sub(p,P),e),dot(sub(p,P),f)]);
+    const xl=Math.min(-2.2,...coords.map(t=>t[0]-.55)),xr=Math.max(2.2,...coords.map(t=>t[0]+.55));
+    const yl=Math.min(-2.2,...coords.map(t=>t[1]-.55)),yr=Math.max(2.2,...coords.map(t=>t[1]+.55));
+    const on=(x,y)=>add(P,add(mul(x,e),mul(y,f)));
+    sheet=[on(xl,yl),on(xr,yl),on(xr,yr),on(xl,yr)];
+    const dx=Math.max(1,Math.ceil((xr-xl)/8)),dy=Math.max(1,Math.ceil((yr-yl)/8));
+    for(let i=Math.ceil(xl/dx)*dx;i<xr;i+=dx)grid.push([on(i,yl),on(i,yr)]);
+    for(let i=Math.ceil(yl/dy)*dy;i<yr;i+=dy)grid.push([on(xl,i),on(xr,i)]);
+   }
+   const M=Math.max(5,...[...fit,...sheet].map(norm)), scale=158/M;
+   const world=([x,y,z])=>[270+scale*(ca*x-sa*y),190-scale*(se*(sa*x+ca*y)+ce*z)];
+   const seg=(a,b,color,width,dash='',marker='')=>{
+    const [x,y]=world(a),[X,Y]=world(b);
+    if(Math.hypot(x-X,y-Y)<.1)return '';
+    return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+(marker?' marker-end="url(#gpx-arr-'+marker+')"':'')+'/>';
+   };
+   const label=(p,str,color,dx=8,dy=-9)=>{const [x,y]=world(p);return '<text x="'+Math.max(7,Math.min(515,x+dx))+'" y="'+Math.max(17,Math.min(364,y+dy))+'" fill="'+color+'">'+str+'</text>';};
+   const point=(p,r,fill,stroke='#fff')=>{const [x,y]=world(p);return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>';};
+   const px=(i,k)=>O.map((_,j)=>i===j?k:0);
+   let a='<title>Koordenatu-ardatzak, P puntua eta planoaren norabide-bektoreak</title><defs>'+[[axis,'axis'],[red,'u'],[green,'v']].map(([color,k])=>'<marker id="gpx-arr-'+k+'" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L11 6L0 12Z" fill="'+color+'"/></marker>').join('')+'</defs>';
+   if(planar){
+    a+='<polygon points="'+sheet.map(p=>world(p).join(',')).join(' ')+'" fill="#dbe8ff" stroke="#90acd9" stroke-width="1.5"/>';
+    grid.forEach(([p,q])=>{a+=seg(p,q,'#a9bfe2',1);});
+   }
+   ['x','y','z'].forEach((name,i)=>{
+    const dest=px(i,M*.91);
+    a+=seg(px(i,-M*.7),O,'#849bb7',1.25,'4 4')+seg(O,dest,axis,1.7,'','axis')+label(dest,name,axis,8,i===2?0:-7);
+   });
+   a+=point(O,3.8,axis)+label(O,'O',axis,-20,17);
+   if(inside&&compare)a+=seg(P,other,'#526a8d',2.2,'6 5')+seg(other,Q,'#526a8d',2.2,'6 5');
+   let current=null;
+   if(inside){
+    const first=vu?green:red, second=vu?red:green, interpolate=(p,q,k)=>add(p,mul(k,sub(q,p)));
+    if(routeProgress<=1){current=interpolate(P,mid,routeProgress);a+=seg(P,current,first,2.4);}
+    else{current=interpolate(mid,Q,routeProgress-1);a+=seg(P,mid,first,2.4)+seg(mid,current,second,2.4);}
+    if(routeProgress>=1 && norm(sub(mid,Q))>1e-8 && norm(sub(mid,P))>1e-8)a+=point(mid,4.6,'#ad630e')+label(mid,'T','#8b4e14',9,16);
+   }
+   if(ve&&norm(u)>1e-10)a+=seg(P,ve,red,4,'','u')+label(ve,'u',red,9,-7);
+   if(we&&norm(v)>1e-10)a+=seg(P,we,green,4,'','v')+label(we,'v',green,-14,18);
+   a+=point(P,5.4,blue)+label(P,'P',blue,-18,18);
+   if(norm(sub(Q,P))<1e-8)a+=label(P,'Q',blue,10,-10);
+   else a+=point(Q,6.6,inside?blue:'#fff',blue)+label(Q,'Q',blue,9,-10);
+   if(current&&routeProgress>0&&routeProgress<2)a+=point(current,4.3,'#c27617');
+   svg.innerHTML=a;
+   const message={
+    input:'Osatu sei laukitxoak: osagai bakoitzak −8 eta 8 arteko zenbakia izan behar du.',
+    zero:'Bektoreetako bat nulua da. Bektore nuluak ez du norabide berririk ematen.',
+    parallel:'Bektoreak paraleloak dira: norabide bakarra dute. Zuzen bat bai, baina ez dute plano bakar bat zehazten.',
+    outside:'Q ez dago bi bektore horiek zehazten duten planoan. Ezin da P-tik Q-ra iritsi bi norabide horiek soilik erabiliz.',
+    ok:inside?'Q planoan dago. '+readable('λ',s.a)+' · '+readable('μ',s.b)+' · T = '+tuple(mid)+'.':''
+   }[s.kind];
+   status.dataset.kind=inside?'ok':'warning';
+   if(message!==previous){status.textContent=message;previous=message;}
+  }
+  function stop(){if(frame)cancelAnimationFrame(frame);frame=0;g('play').textContent='Animatu';}
+  function refresh(){stop();routeProgress=2;draw();}
+  function preset(u,v){vecs.forEach((vects,i)=>vects.forEach((el,j)=>el.value=[u,v][i][j]));refresh();}
+  g('base1').addEventListener('click',()=>preset([2,1,-1],[1,-1,2]));
+  g('base2').addEventListener('click',()=>preset([4,-1,3],[2,1,-1]));
+  g('base3').addEventListener('click',()=>preset([2,0,0],[0,2,0]));
+  vecs.flat().forEach(e=>e.addEventListener('input',refresh));
+  g('newgoal').addEventListener('click',()=>{const {u,v,kind}=calculate();if(kind==='ok'||kind==='outside'){Q=add(P,add(u,v));refresh();}});
+  g('resetgoal').addEventListener('click',()=>{Q=baseQ.slice();refresh();});
+  ['turn','tilt'].forEach(id=>g(id).addEventListener('input',draw));
+  g('order').addEventListener('change',refresh);g('compare').addEventListener('change',draw);
+  g('step').addEventListener('click',()=>{stop();routeProgress=routeProgress>=2?0:Math.min(2,Math.floor(routeProgress)+1);draw();});
+  g('play').addEventListener('click',()=>{
+   if(frame){stop();return;}
+   if(reduced.matches){g('step').click();return;}
+   routeProgress=0;draw();g('play').textContent='Gelditu';
+   const start=performance.now();
+   const tick=now=>{routeProgress=Math.min(2,(now-start)/1050);draw();if(routeProgress<2)frame=requestAnimationFrame(tick);else stop();};
+   frame=requestAnimationFrame(tick);
+  });
+  dialog.addEventListener('close',stop);
+  draw();
+ })();
+ </script>
 </dialog>
+
 <script>
 (()=>{
  document.querySelectorAll('.geo-play-open').forEach(button=>{

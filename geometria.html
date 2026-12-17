@@ -728,11 +728,11 @@ if(/^#problem-\d+$/.test(initialHash)) requestAnimationFrame(()=>document.getEle
 </dialog>
 <dialog class="geo-play-window" id="geo-play-plane" aria-labelledby="geo-play-plane-title">
  <header class="geo-play-head">
-  <div><p>Planoak · Zabaldu eta jolastu</p><h2 id="geo-play-plane-title">Bi bektore, plano bat</h2></div>
+  <div><p>Planoak · Zabaldu eta jolastu</p><h2 id="geo-play-plane-title">Q planoan al dago?</h2></div>
   <form method="dialog"><button type="submit" class="geo-play-close" autofocus>Itxi <span aria-hidden="true">×</span></button></form>
  </header>
  <div class="geo-play-body gpx">
-  <p class="gpx-intro">Idatzi bektore bakoitzaren <strong>hiru osagaiak: x, y eta z</strong>. Bi geziak <strong>P = (1; 2; 3)</strong> puntutik abiatzen dira. Aldatu bektore bat eta ikusi planoa berdin geratzen den edo biratzen den.</p>
+  <p class="gpx-intro">Idatzi bektore bakoitzaren <strong>hiru osagaiak: x, y eta z</strong>. Bi geziak <strong>P = (1; 2; 3)</strong> puntutik abiatzen dira. Aukeratu bektoreak eta <strong>Q puntua</strong>. Lehenik egiaztatu Q planoan dagoen; gero, aurkitu ibilbidea.</p>
   <div class="gpx-layout">
    <div>
     <figure>
@@ -740,8 +740,8 @@ if(/^#problem-\d+$/.test(initialHash)) requestAnimationFrame(()=>document.getEle
      <figcaption><span class="gpx-red">u: gezia gorriz</span> · <span class="gpx-green">v: gezia berdez</span> · <strong>Marra etena:</strong> kontrako ordenako ibilbidea.</figcaption>
     </figure>
     <div class="gpx-view">
-     <label for="gpx-turn">Biratu ikuspegia <input id="gpx-turn" type="range" min="-180" max="180" value="32"></label>
-     <label for="gpx-tilt">Aldatu inklinazioa <input id="gpx-tilt" type="range" min="5" max="75" value="28"></label>
+     <label for="gpx-turn">Biratu ikuspegia <input id="gpx-turn" type="range" min="-180" max="180" value="-30"></label>
+     <label for="gpx-tilt">Aldatu inklinazioa <input id="gpx-tilt" type="range" min="5" max="75" value="20"></label>
     </div>
    </div>
    <div>
@@ -754,16 +754,34 @@ if(/^#problem-\d+$/.test(initialHash)) requestAnimationFrame(()=>document.getEle
      </fieldset>
     </div>
     <div class="gpx-actions"><button type="button" id="gpx-base1">1. oinarria</button><button type="button" id="gpx-base2">2. oinarria (plano bera)</button><button type="button" id="gpx-base3">Beste plano bat</button></div>
-    <fieldset><legend>Ibilbidea</legend>
-     <div class="gpx-goal"><strong id="gpx-target"></strong><button type="button" id="gpx-newgoal">Ezarri Q = P + u + v</button><button type="button" id="gpx-resetgoal">Berrezarri hasierako Q</button></div>
+    <fieldset><legend>1 · Aukeratu eta egiaztatu Q</legend>
+     <div class="gpx-xyz"><label for="gpx-q0">x<input id="gpx-q0" type="number" step="any" min="-1000" max="1000" value="4"></label><label for="gpx-q1">y<input id="gpx-q1" type="number" step="any" min="-1000" max="1000" value="2"></label><label for="gpx-q2">z<input id="gpx-q2" type="number" step="any" min="-1000" max="1000" value="4"></label></div>
+     <details id="gpx-hint">
+      <summary>Pista: erabili ekuazio inplizitua</summary>
+      <p>Kalkulatu bi bektoreekiko perpendikularra den normala: <strong>n = u × v</strong>. Gero, erabili P puntua <strong>Ax + By + Cz + D = 0</strong> ekuazioan D aurkitzeko.</p>
+      <p id="gpx-equation"></p>
+      <p><strong>Egiaztatzeko:</strong> ordezkatu x, y eta z Q-ren koordenatuekin. Emaitza 0 bada, Q planoan dago.</p>
+      <p><strong>Puntu bat aurkitzeko:</strong> finkatu bi koordenatu eta askatu hirugarrena ekuazioan. Haren koefizientea ezin da 0 izan.</p>
+      <button type="button" id="gpx-newgoal">Aurkitu Q ekuazioarekin</button>
+      <p id="gpx-found" role="status" hidden></p>
+     </details>
+     <div class="gpx-actions"><button type="button" id="gpx-checkq">Egiaztatu Q</button><button type="button" id="gpx-resetgoal">Berrezarri hasierako Q</button></div>
      <p id="gpx-status" role="status"></p>
-     <label for="gpx-order">Urratsen ordena<select id="gpx-order"><option value="uv">Lehenik λu, gero μv</option><option value="vu">Lehenik μv, gero λu</option></select></label>
-     <label class="gpx-check"><input id="gpx-compare" type="checkbox" checked> Erakutsi beste ordena ere</label>
-     <div class="gpx-actions"><button type="button" id="gpx-step">Urratsez urrats</button><button type="button" id="gpx-play">Animatu</button></div>
+    </fieldset>
+    <fieldset><legend>2 · Marraztu ibilbidea</legend>
+     <button type="button" id="gpx-show">Aurkitu ibilbidea</button>
+     <div id="gpx-routebox" hidden>
+      <p id="gpx-solution"></p>
+      <label for="gpx-order">Urratsen ordena<select id="gpx-order"><option value="uv">Lehenik λu, gero μv</option><option value="vu">Lehenik μv, gero λu</option></select></label>
+      <label class="gpx-check"><input id="gpx-compare" type="checkbox"> Erakutsi beste ordena ere</label>
+      <div class="gpx-actions"><button type="button" data-gpx-step="0">P · Hasiera</button><button type="button" data-gpx-step="1">T · 1. urratsa</button><button type="button" data-gpx-step="2">Q · 2. urratsa</button></div>
+      <div class="gpx-actions"><button type="button" id="gpx-step">Hurrengo urratsa</button><button type="button" id="gpx-play">Animatu</button></div>
+      <p id="gpx-position" role="status"></p>
+     </div>
     </fieldset>
    </div>
   </div>
-  <p class="gpx-tip"><strong>Probatu:</strong> txandakatu 1. eta 2. oinarriak. Helburua eta planoa ez dira aldatzen, baina parametroak eta tarteko puntua bai. «Beste plano bat» aukeratuz gero, hasierako Q planotik kanpo geratzen da.</p>
+  <p class="gpx-tip"><strong>Probatu:</strong> egiaztatu hasierako Q lehenengo oinarriarekin eta marraztu ibilbidea. Hautatu 2. oinarria eta egin berriz: Q bera da, baina tarteko puntua aldatu egiten da.</p>
  </div>
  <style>
  #geo-play-plane .gpx-intro{margin:0 0 .85rem}
@@ -787,6 +805,14 @@ if(/^#problem-\d+$/.test(initialHash)) requestAnimationFrame(()=>document.getEle
  #geo-play-plane .gpx-actions,#geo-play-plane .gpx-goal{display:flex;flex-wrap:wrap;gap:.32rem;align-items:center;margin-bottom:.5rem}
  #geo-play-plane .gpx-goal strong{color:#174c89;width:100%;font-variant-numeric:tabular-nums}
  #geo-play-plane .gpx-check{margin:.5rem 0}
+ #geo-play-plane .gpx [hidden]{display:none!important}
+ #geo-play-plane .gpx details{margin:.55rem 0;border:1px solid #d5e0ee;border-radius:.45rem;padding:.38rem .5rem;font-size:.88rem}
+ #geo-play-plane .gpx summary{cursor:pointer;font-weight:720}
+ #geo-play-plane .gpx details p,#geo-play-plane #gpx-solution,#geo-play-plane #gpx-position{margin:.4rem 0;overflow-wrap:anywhere}
+ #geo-play-plane #gpx-position{color:#804908;padding:.38rem .5rem;background:#fff2df;border-radius:.42rem}
+ #geo-play-plane [data-gpx-step][aria-pressed=true]{background:#173f6e;color:white}
+ #geo-play-plane #gpx-checkq,#geo-play-plane #gpx-show:not(:disabled){background:#173f6e;color:white}
+ #geo-play-plane .gpx #gpx-show{margin-bottom:.4rem}
  #geo-play-plane .gpx-tip,#geo-play-plane #gpx-status{background:#eaf3ff;border-radius:.45rem;padding:.55rem .65rem;margin:.45rem 0;color:#17416e;font-size:.91rem}
  #geo-play-plane #gpx-status[data-kind="warning"]{background:#fff1df;color:#714000}
  @media(max-width:740px){#geo-play-plane .gpx-layout{grid-template-columns:1fr}}
@@ -802,34 +828,53 @@ if(/^#problem-\d+$/.test(initialHash)) requestAnimationFrame(()=>document.getEle
   const num=x=>String(Number(x.toFixed(5))).replace('.' , ',').replace('-','−');
   const tuple=a=>'('+a.map(num).join('; ')+')';
   const readable=(name,val)=>name+(Math.abs(Number(val.toFixed(5))-val)<1e-10?' = ':' ≈ ')+num(val);
-  let Q=baseQ.slice(), routeProgress=2, frame=0, previous='';
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const qInputs=[0,1,2].map(n=>g('q'+n)), steps=[...dialog.querySelectorAll('[data-gpx-step]')];
+  let routeProgress=0, frame=0, previous='', verified=false, route=false, lastPos='', candidateExact=null;
+  const setText=(e,v)=>{if(e.textContent!==v)e.textContent=v;};
+  const get=(el,lim)=>el.value!==''&&Number.isFinite(+el.value)&&Math.abs(+el.value)<=lim?+el.value:null;
   function read(){
-   const value=f=>f.value!==''&&Number.isFinite(+f.value)&&Math.abs(+f.value)<=8?+f.value:null;
-   const vectors=vecs.map(v=>v.map(value));
-   return vectors.map(v=>v.includes(null)?null:v);
+   return vecs.map(v=>v.map(el=>get(el,8))).map(v=>v.includes(null)?null:v);
   }
   function calculate(){
-   const [u,v]=read();
-   if(!u||!v)return {u,v,kind:'input'};
+   const [u,v]=read(), values=qInputs.map(el=>get(el,1000)), Q=values.includes(null)?null:(candidateExact||values);
+   if(!u||!v)return {u,v,Q,kind:'input'};
    const nu=norm(u), nv=norm(v), n=cross(u,v), nn=norm(n);
-   if(nu<1e-10||nv<1e-10)return {u,v,kind:'zero'};
-   if(nn/(nu*nv)<1e-8)return {u,v,kind:'parallel'};
-   const d=sub(Q,P), out=Math.abs(dot(d,n)/nn);
-   const basic={u,v,n,m:nn,kind:'outside'};
-   if(out>1e-7*Math.max(1,norm(d)))return basic;
+   if(nu<1e-10||nv<1e-10)return {u,v,Q,kind:'zero'};
+   if(nn/(nu*nv)<1e-8)return {u,v,Q,kind:'parallel'};
+   const D=-dot(n,P);
+   const basic={u,v,Q,n,m:nn,D,kind:Q?'outside':'noQ'};
+   if(!Q)return basic;
+   const d=sub(Q,P), out=dot(n,Q)+D;basic.out=out;
+   if(Math.abs(out)/nn>1e-8*Math.max(1,norm(d)))return basic;
    const a=dot(cross(d,v),n)/(nn*nn), b=dot(cross(u,d),n)/(nn*nn);
    return {...basic,kind:'ok',a,b,A:add(P,mul(a,u)),B:add(P,mul(b,v))};
   }
+  function linear(coeff,vars){
+   const parts=[];
+   coeff.forEach((value,i)=>{
+    if(!value)return;
+    const m=Math.abs(value);
+    const body=(vars[i]&&m===1?'':num(m))+vars[i];
+    parts.push(parts.length?(value<0?' − ':' + ')+body:(value<0?'−':'')+body);
+   });
+   return parts.join('')||'0';
+  }
+  const eq=s=>linear([...s.n,s.D],['x','y','z',''])+' = 0';
+  const substituted=s=>s.n.map((v,i)=>'('+num(v)+')·('+num(s.Q[i])+')').join(' + ')+' + ('+num(s.D)+')';
   function draw(){
-   const s=calculate(), {u,v}=s, inside=s.kind==='ok', planar=inside||s.kind==='outside', vu=g('order').value==='vu', compare=g('compare').checked;
-   g('target').textContent='Helburua: Q = '+tuple(Q);
+   const s=calculate(), {u,v,Q}=s, inside=s.kind==='ok', planar=Boolean(s.n), vu=g('order').value==='vu', compare=route&&g('compare').checked;
+   const showRoute=verified&&inside&&route;
    g('newgoal').disabled=!planar;
-   g('order').disabled=g('compare').disabled=g('step').disabled=g('play').disabled=!inside;
+   g('checkq').disabled=!planar||!Q;
+   g('show').disabled=!verified||!inside;
+   g('routebox').hidden=!showRoute;
+   setText(g('equation'),planar?'n = '+tuple(s.n)+'; D = '+num(s.D)+'.  Ekuazioa: '+eq(s)+'.':'Bi norabide-bektore independente behar dira ekuazioa lortzeko.');
+   g('step').disabled=routeProgress>=2;
+   steps.forEach((el,i)=>el.setAttribute('aria-pressed',routeProgress===i?'true':'false'));
    const ve=u?add(P,u):null, we=v?add(P,v):null;
    const el=+g('tilt').value*Math.PI/180, az=+g('turn').value*Math.PI/180;
    const sa=Math.sin(az),ca=Math.cos(az),se=Math.sin(el),ce=Math.cos(el);
-   const mid=inside?(vu?s.B:s.A):null, other=inside?(vu?s.A:s.B):null;
+   const mid=showRoute?(vu?s.B:s.A):null, other=showRoute?(vu?s.A:s.B):null;
    const fit=[P,Q,ve,we,mid,compare?other:null].filter(Boolean);
    let sheet=[], grid=[];
    if(planar){
@@ -868,9 +913,9 @@ if(/^#problem-\d+$/.test(initialHash)) requestAnimationFrame(()=>document.getEle
     a+=seg(px(i,-M*.7),O,'#849bb7',1.25,'4 4')+seg(O,dest,axis,1.7,'','axis')+label(dest,name,axis,8,i===2?0:-7);
    });
    a+=point(O,3.8,axis)+label(O,'O',axis,-20,17);
-   if(inside&&compare)a+=seg(P,other,'#526a8d',2.2,'6 5')+seg(other,Q,'#526a8d',2.2,'6 5');
+   if(showRoute&&compare)a+=seg(P,other,'#526a8d',2.2,'6 5')+seg(other,Q,'#526a8d',2.2,'6 5');
    let current=null;
-   if(inside){
+   if(showRoute){
     const first=vu?green:red, second=vu?red:green, interpolate=(p,q,k)=>add(p,mul(k,sub(q,p)));
     if(routeProgress<=1){current=interpolate(P,mid,routeProgress);a+=seg(P,current,first,2.4);}
     else{current=interpolate(mid,Q,routeProgress-1);a+=seg(P,mid,first,2.4)+seg(mid,current,second,2.4);}
@@ -879,35 +924,70 @@ if(/^#problem-\d+$/.test(initialHash)) requestAnimationFrame(()=>document.getEle
    if(ve&&norm(u)>1e-10)a+=seg(P,ve,red,4,'','u')+label(ve,'u',red,9,-7);
    if(we&&norm(v)>1e-10)a+=seg(P,we,green,4,'','v')+label(we,'v',green,-14,18);
    a+=point(P,5.4,blue)+label(P,'P',blue,-18,18);
-   if(norm(sub(Q,P))<1e-8)a+=label(P,'Q',blue,10,-10);
-   else a+=point(Q,6.6,inside?blue:'#fff',blue)+label(Q,'Q',blue,9,-10);
-   if(current&&routeProgress>0&&routeProgress<2)a+=point(current,4.3,'#c27617');
+   if(Q){
+    if(norm(sub(Q,P))<1e-8)a+=label(P,'Q',blue,10,-10);
+    else a+=point(Q,6.6,inside&&verified?blue:'#fff',blue)+label(Q,'Q',blue,9,-10);
+   }
+   if(current)a+=point(current,4.3,'#c27617');
    svg.innerHTML=a;
-   const message={
-    input:'Osatu sei laukitxoak: osagai bakoitzak −8 eta 8 arteko zenbakia izan behar du.',
+   let message={
+    input:'Osatu bi bektoreen sei osagaiak (−8tik 8ra).',
     zero:'Bektoreetako bat nulua da. Bektore nuluak ez du norabide berririk ematen.',
-    parallel:'Bektoreak paraleloak dira: norabide bakarra dute. Zuzen bat bai, baina ez dute plano bakar bat zehazten.',
-    outside:'Q ez dago bi bektore horiek zehazten duten planoan. Ezin da P-tik Q-ra iritsi bi norabide horiek soilik erabiliz.',
-    ok:inside?'Q planoan dago. '+readable('λ',s.a)+' · '+readable('μ',s.b)+' · T = '+tuple(mid)+'.':''
-   }[s.kind];
-   status.dataset.kind=inside?'ok':'warning';
+    parallel:'Bektoreak paraleloak dira: ez dute plano bakar bat zehazten.',
+    noQ:'Idatzi Q-ren hiru koordenatuak, −1 000 eta 1 000 artean.'
+   }[s.kind]||'Sakatu «Egiaztatu Q» edo ireki pista.';
+   if(verified&&planar&&Q){
+    const val=num(s.out);
+    const roundedDifferent=!inside&&val==='0';
+    const negligible=inside&&Math.abs(s.out)>1e-12;
+    const small=roundedDifferent?s.out.toExponential(3).replace('.',',').replaceAll('-','−'):val;
+    message=substituted(s)+(negligible?' ≈ ':' = ')+(inside?'0':small)+'. '+(inside?'Beraz, Q planoan dago.':'Emaitza ez da 0: Q ez dago planoan.');
+   }
+   status.dataset.kind=!planar||!Q||(verified&&!inside)?'warning':'ok';
    if(message!==previous){status.textContent=message;previous=message;}
+   if(showRoute){
+    setText(g('solution'),'Q − P = '+tuple(sub(Q,P))+' = λu + μv.  '+readable('λ',s.a)+' · '+readable('μ',s.b)+'.');
+    const p0='0 · P = '+tuple(P)+': abiapuntua.';
+    const p1='1 · T = '+tuple(mid)+': '+(vu?'μv':'λu')+' gehitu da.';
+    const p2='2 · Q = '+tuple(Q)+': '+(vu?'λu':'μv')+' gehitu da. Helmugara iritsi da.';
+    const here=routeProgress===0?p0:routeProgress===1?p1:routeProgress>=2?p2:
+     (routeProgress<1?'1 · Lehen desplazamendua.':'2 · Bigarren desplazamendua.');
+    if(here!==lastPos){lastPos=here;g('position').textContent=here;}
+   }
   }
   function stop(){if(frame)cancelAnimationFrame(frame);frame=0;g('play').textContent='Animatu';}
-  function refresh(){stop();routeProgress=2;draw();}
+  function refresh(keepFound=false){stop();verified=false;route=false;routeProgress=0;if(!keepFound)g('found').hidden=true;draw();}
   function preset(u,v){vecs.forEach((vects,i)=>vects.forEach((el,j)=>el.value=[u,v][i][j]));refresh();}
   g('base1').addEventListener('click',()=>preset([2,1,-1],[1,-1,2]));
   g('base2').addEventListener('click',()=>preset([4,-1,3],[2,1,-1]));
   g('base3').addEventListener('click',()=>preset([2,0,0],[0,2,0]));
-  vecs.flat().forEach(e=>e.addEventListener('input',refresh));
-  g('newgoal').addEventListener('click',()=>{const {u,v,kind}=calculate();if(kind==='ok'||kind==='outside'){Q=add(P,add(u,v));refresh();}});
-  g('resetgoal').addEventListener('click',()=>{Q=baseQ.slice();refresh();});
+  vecs.flat().forEach(e=>e.addEventListener('input',()=>refresh()));
+  qInputs.forEach(e=>e.addEventListener('input',()=>{candidateExact=null;refresh();}));
+  g('newgoal').addEventListener('click',()=>{
+   const s=calculate();if(!s.n)return;
+   const names=['x','y','z'];
+   const i=s.n.reduce((best,n,j)=>Math.abs(n)>Math.abs(s.n[best])?j:best,0);
+   const free=[0,1,2].filter(j=>i!==j);
+   const vals=qInputs.map((el,j)=>get(el,1000)??P[j]);
+   const fixed=s.D+free.reduce((sum,j)=>sum+s.n[j]*vals[j],0);
+   if(Math.abs(fixed/s.n[i])>1000){free.forEach(j=>vals[j]=P[j]);}
+   const rest=s.D+free.reduce((sum,j)=>sum+s.n[j]*vals[j],0);
+   vals[i]=-rest/s.n[i];candidateExact=vals.slice();
+   qInputs.forEach((el,j)=>el.value=String(Number(vals[j].toPrecision(15))));
+   const findText=free.map(j=>names[j]+' = '+num(vals[j])).join(' eta ')+' finkatuta: '+linear([s.n[i],rest],[names[i],''])+' = 0. Hortik '+readable(names[i],vals[i])+'. Q = '+tuple(vals)+'. Orain egiaztatu.';
+   g('found').textContent=findText;g('found').hidden=false;refresh(true);
+  });
+  g('resetgoal').addEventListener('click',()=>{candidateExact=null;qInputs.forEach((el,j)=>el.value=baseQ[j]);refresh();});
+  g('checkq').addEventListener('click',()=>{stop();verified=true;route=false;routeProgress=0;draw();});
+  g('show').addEventListener('click',()=>{stop();route=true;routeProgress=0;lastPos='';draw();steps[0].focus();});
   ['turn','tilt'].forEach(id=>g(id).addEventListener('input',draw));
-  g('order').addEventListener('change',refresh);g('compare').addEventListener('change',draw);
-  g('step').addEventListener('click',()=>{stop();routeProgress=routeProgress>=2?0:Math.min(2,Math.floor(routeProgress)+1);draw();});
+  g('order').addEventListener('change',()=>{stop();routeProgress=0;draw();});g('compare').addEventListener('change',draw);
+  function stage(value){stop();routeProgress=value;draw();}
+  steps.forEach((el,i)=>el.addEventListener('click',()=>stage(i)));
+  g('step').addEventListener('click',()=>{const next=Math.min(2,Math.floor(routeProgress)+1);stage(next);if(next===2)steps[2].focus();});
   g('play').addEventListener('click',()=>{
    if(frame){stop();return;}
-   if(reduced.matches){g('step').click();return;}
+   if(reduced.matches){stage(routeProgress>=2?0:Math.min(2,Math.floor(routeProgress)+1));return;}
    routeProgress=0;draw();g('play').textContent='Gelditu';
    const start=performance.now();
    const tick=now=>{routeProgress=Math.min(2,(now-start)/1050);draw();if(routeProgress<2)frame=requestAnimationFrame(tick);else stop();};
@@ -918,6 +998,7 @@ if(/^#problem-\d+$/.test(initialHash)) requestAnimationFrame(()=>document.getEle
  })();
  </script>
 </dialog>
+
 
 <script>
 (()=>{
